@@ -17,7 +17,7 @@ export default function GaugeChart({
   value,
   max,
   display,
-  color = '#2E7D32',
+  color = '#5BC97E',
   sublabel,
 }: GaugeChartProps) {
   const clamped = Math.max(0, Math.min(value ?? 0, max))
@@ -26,7 +26,7 @@ export default function GaugeChart({
     { name: 'rest', value: max - clamped },
   ]
   return (
-    <div className="rounded-lg border border-neutral-200 bg-white p-4 text-center shadow-sm">
+    <div className="rounded-lg border border-neutral-200 bg-surface p-4 text-center shadow-sm">
       <div className="text-xs uppercase tracking-wide text-neutral-600">{label}</div>
       <div className="relative mx-auto h-28 w-full max-w-[180px]">
         <ResponsiveContainer width="100%" height="100%">
@@ -42,7 +42,7 @@ export default function GaugeChart({
               cy="80%"
             >
               <Cell fill={color} />
-              <Cell fill="#E0E0E0" />
+              <Cell fill="#2A3950" />
             </Pie>
           </PieChart>
         </ResponsiveContainer>

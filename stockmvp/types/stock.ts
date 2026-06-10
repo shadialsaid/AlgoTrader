@@ -73,16 +73,20 @@ export interface RatiosResponse {
   fcf: number | null
   accrualRatio: number | null
   netDebt: number | null
-  history: {
-    years: string[]
-    revenue: (number | null)[]
-    netIncome: (number | null)[]
-    grossMarginHistory: (number | null)[]
-    operatingMarginHistory: (number | null)[]
-    netMarginHistory: (number | null)[]
-    debtToEquityHistory: (number | null)[]
-  }
+  history: TrendHistory
+  quarterlyHistory: TrendHistory
   mock?: boolean
+}
+
+export interface TrendHistory {
+  // Period labels: fiscal years ("2024") or quarters ("Q2 25")
+  years: string[]
+  revenue: (number | null)[]
+  netIncome: (number | null)[]
+  grossMarginHistory: (number | null)[]
+  operatingMarginHistory: (number | null)[]
+  netMarginHistory: (number | null)[]
+  debtToEquityHistory: (number | null)[]
 }
 
 export interface ScoresResponse {

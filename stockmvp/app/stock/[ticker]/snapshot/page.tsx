@@ -18,7 +18,7 @@ function AnalystConsensusBar({ data }: { data: EstimatesResponse['consensus'] })
   ]
   const total = segments.reduce((s, x) => s + x.value, 0) || 1
   return (
-    <div className="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm">
+    <div className="rounded-lg border border-neutral-200 bg-surface p-4 shadow-sm">
       <div className="mb-3 text-xs uppercase tracking-wide text-neutral-600">
         Analyst Consensus ({total} analysts)
       </div>

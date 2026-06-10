@@ -21,7 +21,7 @@ function ArticleCard({ article }: { article: NewsArticle }) {
       href={article.url}
       target="_blank"
       rel="noreferrer"
-      className="block rounded-lg border border-neutral-200 bg-white p-4 shadow-sm transition hover:border-brand"
+      className="block rounded-lg border border-neutral-200 bg-surface p-4 shadow-sm transition hover:border-brand"
     >
       <div className="flex items-start justify-between gap-3">
         <h3 className="text-sm font-semibold text-neutral-900">{article.headline}</h3>
@@ -85,7 +85,7 @@ export default function SocialPage({ params }: { params: { ticker: string } }) {
             className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
               filter === f
                 ? 'bg-brand text-white'
-                : 'border border-neutral-200 bg-white text-neutral-600 hover:text-brand'
+                : 'border border-neutral-200 bg-surface text-neutral-600 hover:text-brand'
             }`}
           >
             {f}
@@ -102,7 +102,7 @@ export default function SocialPage({ params }: { params: { ticker: string } }) {
               <ArticleCard key={`${a.url}-${i}`} article={a} />
             ))}
             {filtered.length === 0 && (
-              <div className="rounded-lg border border-neutral-200 bg-white p-8 text-center text-sm text-neutral-600">
+              <div className="rounded-lg border border-neutral-200 bg-surface p-8 text-center text-sm text-neutral-600">
                 No {filter.toLowerCase()} items for {ticker}.
               </div>
             )}
@@ -110,7 +110,7 @@ export default function SocialPage({ params }: { params: { ticker: string } }) {
           {visible < filtered.length && (
             <button
               onClick={() => setVisible((v) => v + PAGE_SIZE)}
-              className="mx-auto block rounded-md border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-brand hover:border-brand"
+              className="mx-auto block rounded-md border border-neutral-200 bg-surface px-4 py-2 text-sm font-medium text-brand hover:border-brand"
             >
               Load more
             </button>

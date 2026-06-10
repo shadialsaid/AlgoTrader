@@ -38,7 +38,7 @@ export default function TabNav({ ticker }: TabNavProps) {
   const pathname = usePathname()
 
   return (
-    <nav className="sticky top-[61px] z-30 border-b border-neutral-200 bg-white">
+    <nav className="sticky top-[61px] z-30 border-b border-neutral-200 bg-surface">
       <div className="mx-auto max-w-7xl overflow-x-auto px-4 md:px-8">
         <ul className="flex w-max min-w-full gap-1">
           {TABS.map((tab) => {

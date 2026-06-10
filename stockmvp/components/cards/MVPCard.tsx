@@ -22,7 +22,7 @@ export default function MVPCard({ title, icon: Icon, rows, skeleton }: MVPCardPr
   if (skeleton) return <div className="h-36 animate-pulse rounded-lg bg-neutral-200" />
 
   return (
-    <div className="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm">
+    <div className="rounded-lg border border-neutral-200 bg-surface p-4 shadow-sm">
       <div className="mb-3 flex items-center gap-2">
         <span className="rounded-md bg-brand-light p-1.5 text-brand">
           <Icon size={16} />

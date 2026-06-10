@@ -27,11 +27,11 @@ export default function RangeBar({
   const pos = Math.max(0, Math.min(100, ((current - low) / span) * 100))
 
   return (
-    <div className="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm">
+    <div className="rounded-lg border border-neutral-200 bg-surface p-4 shadow-sm">
       <div className="mb-4 text-xs uppercase tracking-wide text-neutral-600">{title}</div>
       <div className="relative mx-2 mt-6 h-2 rounded-full bg-gradient-to-r from-danger/60 via-warning/60 to-accent/70">
         <div
-          className="absolute -top-1.5 h-5 w-5 -translate-x-1/2 rounded-full border-2 border-white bg-brand shadow"
+          className="absolute -top-1.5 h-5 w-5 -translate-x-1/2 rounded-full border-2 border-neutral-200 bg-brand shadow"
           style={{ left: `${pos}%` }}
           title={formatCurrency(current)}
         />
@@ -47,7 +47,7 @@ export default function RangeBar({
             <div key={m.label}>
               <div
                 className="absolute top-[-4px] h-4 w-0.5 -translate-x-1/2"
-                style={{ left: `${mp}%`, backgroundColor: m.color ?? '#757575' }}
+                style={{ left: `${mp}%`, backgroundColor: m.color ?? '#8FA3BC' }}
               />
               <div
                 className="absolute top-4 -translate-x-1/2 whitespace-nowrap text-[10px] text-neutral-600"

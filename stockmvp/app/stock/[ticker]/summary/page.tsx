@@ -42,7 +42,7 @@ export default function SummaryPage({ params }: { params: { ticker: string } }) 
       {!profile ? (
         <Skeleton variant="text" count={4} />
       ) : (
-        <section className="rounded-lg border border-neutral-200 bg-white p-5 shadow-sm">
+        <section className="rounded-lg border border-neutral-200 bg-surface p-5 shadow-sm">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-2xl font-bold text-brand">{profile.name}</h2>
             <Badge color="brand">{profile.ticker}</Badge>

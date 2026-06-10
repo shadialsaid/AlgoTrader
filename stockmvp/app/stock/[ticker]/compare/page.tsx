@@ -54,7 +54,7 @@ export default function ComparePage({ params }: { params: { ticker: string } }) 
           onKeyDown={(e) => e.key === 'Enter' && add()}
           placeholder="Add ticker to compare (e.g. MSFT)"
           aria-label="Add ticker to compare"
-          className="w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand-light"
+          className="w-full rounded-lg border border-neutral-200 bg-surface px-3 py-2 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand-light"
         />
         <button
           onClick={add}

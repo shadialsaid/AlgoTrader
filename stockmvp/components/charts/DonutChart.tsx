@@ -32,8 +32,17 @@ export default function DonutChart({
               <Cell key={entry.name} fill={colors[i % colors.length]} />
             ))}
           </Pie>
-          <Tooltip formatter={(v) => `${typeof v === 'number' ? v.toFixed(2) : v}${valueSuffix}`} />
-          <Legend wrapperStyle={{ fontSize: 12 }} />
+          <Tooltip
+            contentStyle={{
+              backgroundColor: '#16202F',
+              border: '1px solid #2A3950',
+              borderRadius: 8,
+              color: '#E8EFF7',
+            }}
+            itemStyle={{ color: '#E8EFF7' }}
+            formatter={(v) => `${typeof v === 'number' ? v.toFixed(2) : v}${valueSuffix}`}
+          />
+          <Legend wrapperStyle={{ fontSize: 12, color: '#8FA3BC' }} />
         </PieChart>
       </ResponsiveContainer>
       {centerLabel && (
