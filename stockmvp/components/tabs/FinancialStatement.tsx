@@ -24,7 +24,7 @@ export default function FinancialStatement({ title, annual, quarterly }: Financi
   }
 
   return (
-    <section className="rounded-lg border border-neutral-200 bg-white shadow-sm">
+    <section className="rounded-lg border border-neutral-200 bg-surface shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 px-4 py-3">
         <h3 className="text-lg font-semibold text-brand">{title}</h3>
         <div className="flex rounded-lg border border-neutral-200 p-0.5">
@@ -61,7 +61,7 @@ export default function FinancialStatement({ title, annual, quarterly }: Financi
           <tbody>
             {table.rows.map((row) => (
               <tr key={row.label} className="border-b border-neutral-100 last:border-0 hover:bg-neutral-50">
-                <td className="sticky left-0 bg-white px-4 py-2 font-medium text-neutral-900">
+                <td className="sticky left-0 bg-surface px-4 py-2 font-medium text-neutral-900">
                   {row.label}
                 </td>
                 {table.columns.map((c) => {

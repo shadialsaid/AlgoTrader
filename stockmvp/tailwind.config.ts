@@ -1,5 +1,7 @@
 import type { Config } from 'tailwindcss'
 
+// Dark-theme palette. The semantic neutral scale is inverted relative to a
+// light theme: neutral-50 is the page background, neutral-900 is primary text.
 const config: Config = {
   content: [
     './app/**/*.{ts,tsx}',
@@ -9,25 +11,27 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        brand: { DEFAULT: '#1A3C5E', light: '#E8F0F9' },
-        accent: { DEFAULT: '#2E7D32', light: '#E8F5E9', mid: '#A5D6A7' },
-        warning: { DEFAULT: '#E65100', light: '#FFF3E0' },
-        danger: { DEFAULT: '#B71C1C', light: '#FFEBEE' },
+        surface: '#16202F', // cards, inputs, tables
+        brand: { DEFAULT: '#5B9BD5', dark: '#12233B', light: '#1C2D47' },
+        accent: { DEFAULT: '#5BC97E', light: '#15301F', mid: '#A5D6A7' },
+        warning: { DEFAULT: '#FFA94D', light: '#3A2A16' },
+        danger: { DEFAULT: '#EF5350', light: '#3A1B1E' },
         neutral: {
-          50: '#FAFAFA',
-          100: '#F5F5F5',
-          200: '#E0E0E0',
-          600: '#757575',
-          900: '#212121',
+          50: '#0D1520', // page background
+          100: '#1B2737', // hover / inset background
+          200: '#2A3950', // borders, skeletons
+          600: '#8FA3BC', // secondary text
+          700: '#AFC0D4', // body text
+          900: '#E8EFF7', // primary text
         },
       },
       keyframes: {
         'flash-green': {
-          '0%': { backgroundColor: '#A5D6A7' },
+          '0%': { backgroundColor: 'rgba(91, 201, 126, 0.35)' },
           '100%': { backgroundColor: 'transparent' },
         },
         'flash-red': {
-          '0%': { backgroundColor: '#EF9A9A' },
+          '0%': { backgroundColor: 'rgba(239, 83, 80, 0.35)' },
           '100%': { backgroundColor: 'transparent' },
         },
       },

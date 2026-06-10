@@ -41,7 +41,7 @@ export default function StickyHeader({ ticker }: StickyHeaderProps) {
   const up = (quote?.change ?? 0) >= 0
 
   return (
-    <header className="sticky top-0 z-40 border-b border-neutral-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-neutral-200 bg-surface/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 md:px-8">
         {/* CompanyBadge */}
         <div className="flex min-w-0 items-center gap-3">

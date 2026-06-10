@@ -14,9 +14,9 @@ export const TABS = [
 export type TabSlug = (typeof TABS)[number]['slug']
 
 export const SENTIMENT_COLORS: Record<string, string> = {
-  positive: 'bg-green-100 text-green-800',
-  negative: 'bg-red-100 text-red-800',
-  neutral: 'bg-gray-100 text-gray-600',
+  positive: 'bg-green-500/15 text-green-300',
+  negative: 'bg-red-500/15 text-red-300',
+  neutral: 'bg-slate-500/15 text-slate-300',
 }
 
 export interface CompareMetric {
@@ -40,7 +40,7 @@ export const COMPARE_METRICS: CompareMetric[] = [
   { label: 'Beta', key: 'beta', format: 'number' },
 ]
 
-export const CHART_COLORS = ['#1A3C5E', '#2E7D32', '#E65100', '#B71C1C', '#757575']
+export const CHART_COLORS = ['#5B9BD5', '#5BC97E', '#FFA94D', '#EF5350', '#94A3B8']
 
 export const METRIC_DESCRIPTIONS: Record<string, string> = {
   'P/E Ratio': 'Price divided by trailing 12-month earnings per share. Lower can indicate better value.',

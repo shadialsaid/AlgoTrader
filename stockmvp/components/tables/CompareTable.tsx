@@ -33,7 +33,7 @@ export default function CompareTable({ profiles, tickers, baseTicker, onRemove }
   }
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-neutral-200 bg-white shadow-sm">
+    <div className="overflow-x-auto rounded-lg border border-neutral-200 bg-surface shadow-sm">
       <table className="w-full text-sm">
         <thead>
           <tr className="border-b border-neutral-200 bg-neutral-50">

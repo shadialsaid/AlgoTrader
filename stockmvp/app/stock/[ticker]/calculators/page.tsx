@@ -71,7 +71,7 @@ function NumberInput({
         step={step}
         value={Number.isFinite(value) ? value : 0}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="mt-1 w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand-light"
+        className="mt-1 w-full rounded-lg border border-neutral-200 bg-surface px-3 py-2 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand-light"
       />
     </label>
   )
@@ -115,7 +115,7 @@ function DCFTab({ profile, ratios }: { profile: CompanyProfile; ratios: RatiosRe
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <div className="space-y-5 rounded-lg border border-neutral-200 bg-white p-5 shadow-sm">
+      <div className="space-y-5 rounded-lg border border-neutral-200 bg-surface p-5 shadow-sm">
         <h3 className="text-lg font-semibold text-brand">Assumptions</h3>
         <Slider label="Revenue Growth Rate (Y1–5)" min={-20} max={50} step={1} value={growthRate} onChange={setGrowthRate} />
         <Slider label="Terminal Growth Rate" min={0} max={5} step={0.1} value={terminalGrowth} onChange={setTerminalGrowth} />
@@ -152,7 +152,7 @@ function DCFTab({ profile, ratios }: { profile: CompanyProfile; ratios: RatiosRe
           </div>
         </div>
 
-        <div className="overflow-x-auto rounded-lg border border-neutral-200 bg-white p-4 shadow-sm">
+        <div className="overflow-x-auto rounded-lg border border-neutral-200 bg-surface p-4 shadow-sm">
           <h4 className="mb-2 text-sm font-semibold text-brand">
             Sensitivity — Intrinsic Value (growth ↓ × discount →)
           </h4>
@@ -235,7 +235,7 @@ function WACCTab({ profile, ratios }: { profile: CompanyProfile; ratios: RatiosR
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <div className="grid grid-cols-2 gap-4 rounded-lg border border-neutral-200 bg-white p-5 shadow-sm">
+      <div className="grid grid-cols-2 gap-4 rounded-lg border border-neutral-200 bg-surface p-5 shadow-sm">
         <NumberInput label="Risk-Free Rate (%)" value={riskFreeRate} onChange={setRiskFreeRate} />
         <NumberInput label="Equity Risk Premium (%)" value={erp} onChange={setErp} />
         <NumberInput label="Beta" value={beta} onChange={setBeta} step={0.05} />
@@ -285,7 +285,7 @@ function SEFTab({ profile }: { profile: CompanyProfile }) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <div className="space-y-5 rounded-lg border border-neutral-200 bg-white p-5 shadow-sm">
+      <div className="space-y-5 rounded-lg border border-neutral-200 bg-surface p-5 shadow-sm">
         <h3 className="text-lg font-semibold text-brand">Simple Earnings Forecast</h3>
         <NumberInput label="Current EPS ($)" value={eps} onChange={setEps} step={0.05} />
         <Slider label="EPS Growth Rate" min={-10} max={40} step={1} value={epsGrowth} onChange={setEpsGrowth} />
@@ -348,7 +348,7 @@ export default function CalculatorsPage({ params }: { params: { ticker: string }
             className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
               tab === t
                 ? 'bg-brand text-white'
-                : 'border border-neutral-200 bg-white text-neutral-600 hover:text-brand'
+                : 'border border-neutral-200 bg-surface text-neutral-600 hover:text-brand'
             }`}
           >
             {t}

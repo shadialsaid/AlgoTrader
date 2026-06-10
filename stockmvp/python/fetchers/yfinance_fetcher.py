@@ -161,14 +161,15 @@ def get_financials(ticker: str) -> dict:
     }
 
 
-def get_ratios(ticker: str, roic: float | None = None) -> dict:
-    t = yf.Ticker(ticker)
-    info = t.info
-    fi = t.financials
-    bs = t.balance_sheet
-    cf = t.cashflow
+def _trend_history(fi: pd.DataFrame, bs: pd.DataFrame, quarterly: bool = False) -> dict:
+    """Build the oldest→newest trend series used by the bar charts."""
+    if fi is None or fi.empty:
+        labels = []
+    elif quarterly:
+        labels = [f"Q{c.quarter} {str(c.year)[2:]}" for c in fi.columns]
+    else:
+        labels = [str(c.year) for c in fi.columns]
 
-    years = [str(c.year) for c in fi.columns] if fi is not None and not fi.empty else []
     revenue = _row(fi, "Total Revenue")
     net_income = _row(fi, "Net Income")
     gross_profit = _row(fi, "Gross Profit")
@@ -181,6 +182,30 @@ def get_ratios(ticker: str, roic: float | None = None) -> dict:
     total_debt_hist = _row(bs, "Total Debt")
     equity_hist = _row(bs, "Stockholders Equity")
     de_hist = [_safe_div(d, e) for d, e in zip(total_debt_hist, equity_hist)]
+
+    history = {
+        "years": labels,
+        "revenue": revenue,
+        "netIncome": net_income,
+        "grossMarginHistory": gross_hist,
+        "operatingMarginHistory": op_hist,
+        "netMarginHistory": net_hist,
+        "debtToEquityHistory": de_hist,
+    }
+    for series in history.values():
+        series.reverse()
+    return history
+
+
+def get_ratios(ticker: str, roic: float | None = None) -> dict:
+    t = yf.Ticker(ticker)
+    info = t.info
+    fi = t.financials
+    bs = t.balance_sheet
+    cf = t.cashflow
+
+    revenue = _row(fi, "Total Revenue")
+    net_income = _row(fi, "Net Income")
 
     ocf = _first(cf, ["Operating Cash Flow", "Total Cash From Operating Activities"])
     capex = _first(cf, ["Capital Expenditure", "Capital Expenditures"]) or 0
@@ -198,11 +223,6 @@ def get_ratios(ticker: str, roic: float | None = None) -> dict:
         else None
     )
 
-    # Reverse so charts run oldest → newest
-    years.reverse()
-    for series in (revenue, net_income, gross_hist, op_hist, net_hist, de_hist):
-        series.reverse()
-
     return {
         "roe": _clean(info.get("returnOnEquity")),
         "roa": _clean(info.get("returnOnAssets")),
@@ -219,15 +239,10 @@ def get_ratios(ticker: str, roic: float | None = None) -> dict:
         "fcf": fcf,
         "accrualRatio": accrual,
         "netDebt": (total_debt - cash) if total_debt is not None and cash is not None else None,
-        "history": {
-            "years": years,
-            "revenue": revenue,
-            "netIncome": net_income,
-            "grossMarginHistory": gross_hist,
-            "operatingMarginHistory": op_hist,
-            "netMarginHistory": net_hist,
-            "debtToEquityHistory": de_hist,
-        },
+        "history": _trend_history(fi, bs),
+        "quarterlyHistory": _trend_history(
+            t.quarterly_financials, t.quarterly_balance_sheet, quarterly=True
+        ),
     }
 
 

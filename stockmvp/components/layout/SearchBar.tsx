@@ -88,13 +88,13 @@ export default function SearchBar({
           onKeyDown={onKeyDown}
           placeholder={placeholder}
           aria-label="Search stocks"
-          className={`w-full rounded-lg border border-neutral-200 bg-white text-neutral-900 placeholder-neutral-600/70 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-light ${
+          className={`w-full rounded-lg border border-neutral-200 bg-surface text-neutral-900 placeholder-neutral-600/70 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-light ${
             large ? 'py-3 pl-10 pr-4 text-base' : 'py-1.5 pl-9 pr-3 text-sm'
           }`}
         />
       </div>
       {open && results.length > 0 && (
-        <ul className="absolute z-50 mt-1 w-full overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-lg">
+        <ul className="absolute z-50 mt-1 w-full overflow-hidden rounded-lg border border-neutral-200 bg-surface shadow-lg">
           {results.map((r, i) => (
             <li key={r.ticker}>
               <button

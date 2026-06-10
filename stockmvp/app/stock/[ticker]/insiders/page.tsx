@@ -24,7 +24,7 @@ type SubTab = (typeof SUB_TABS)[number]
 function Overview({ data }: { data: OwnershipResponse }) {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <div className="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm">
+      <div className="rounded-lg border border-neutral-200 bg-surface p-4 shadow-sm">
         <div className="mb-2 text-xs uppercase tracking-wide text-neutral-600">
           Ownership Breakdown
         </div>
@@ -34,10 +34,10 @@ function Overview({ data }: { data: OwnershipResponse }) {
             { name: 'Insider', value: data.insiderPct },
             { name: 'Retail', value: data.retailPct },
           ]}
-          colors={['#1A3C5E', '#2E7D32', '#9E9E9E']}
+          colors={['#5B9BD5', '#5BC97E', '#94A3B8']}
         />
       </div>
-      <div className="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm">
+      <div className="rounded-lg border border-neutral-200 bg-surface p-4 shadow-sm">
         <StatRow
           label="Institutional Investors"
           value={data.institutionalPct}
@@ -142,7 +142,7 @@ export default function InsidersPage({ params }: { params: { ticker: string } })
             className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
               tab === t
                 ? 'bg-brand text-white'
-                : 'border border-neutral-200 bg-white text-neutral-600 hover:text-brand'
+                : 'border border-neutral-200 bg-surface text-neutral-600 hover:text-brand'
             }`}
           >
             {t}

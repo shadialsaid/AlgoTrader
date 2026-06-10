@@ -45,7 +45,7 @@ export default function HomePage() {
             <Link
               key={t}
               href={`/stock/${t}/summary`}
-              className="rounded-full border border-neutral-200 bg-white px-3 py-1 text-sm font-semibold text-brand hover:border-brand hover:bg-brand-light"
+              className="rounded-full border border-neutral-200 bg-surface px-3 py-1 text-sm font-semibold text-brand hover:border-brand hover:bg-brand-light"
             >
               {t}
             </Link>
@@ -55,7 +55,7 @@ export default function HomePage() {
 
       <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {FEATURES.map((f) => (
-          <div key={f.title} className="rounded-lg border border-neutral-200 bg-white p-5 shadow-sm">
+          <div key={f.title} className="rounded-lg border border-neutral-200 bg-surface p-5 shadow-sm">
             <f.icon className="text-accent" size={22} />
             <h2 className="mt-3 text-sm font-semibold text-brand">{f.title}</h2>
             <p className="mt-1 text-sm text-neutral-600">{f.text}</p>

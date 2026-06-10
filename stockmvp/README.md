@@ -1,6 +1,7 @@
-# StockMVP — Fundamental Stock Analysis Dashboard
+# AlgoTrader — Fundamental Stock Analysis Dashboard
 
-A full-stack clone of [stock-mvp.com](https://stock-mvp.com) built per
+A dark-themed, AlgoTrader-branded full-stack clone of
+[stock-mvp.com](https://stock-mvp.com) built per
 [`docs/StockMVP_PRD.md`](../docs/StockMVP_PRD.md): a stock analytics SPA showing deep
 fundamental analysis for any US ticker across 10 tabs, using only free public APIs.
 

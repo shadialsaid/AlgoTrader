@@ -4,7 +4,7 @@ import useSWR from 'swr'
 import { Check, X } from 'lucide-react'
 import { fetcher, stockApi } from '@/lib/api'
 import GaugeChart from '@/components/charts/GaugeChart'
-import TimeSeriesChart from '@/components/charts/TimeSeriesChart'
+import TrendChart from '@/components/charts/TrendChart'
 import FinancialStatement from '@/components/tabs/FinancialStatement'
 import Skeleton from '@/components/ui/Skeleton'
 import ErrorState from '@/components/ui/ErrorState'
@@ -25,7 +25,7 @@ const SIGNAL_LABELS: Record<string, string> = {
 
 function PiotroskiCard({ data }: { data: ScoresResponse['piotroski'] }) {
   return (
-    <div className="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm">
+    <div className="rounded-lg border border-neutral-200 bg-surface p-4 shadow-sm">
       <div className="flex items-center gap-1.5 text-xs uppercase tracking-wide text-neutral-600">
         Piotroski F-Score
         <Tooltip text="Nine-point fundamental strength checklist across profitability, leverage, and efficiency. 7+ is strong." />
@@ -98,7 +98,7 @@ export default function FinancialsPage({ params }: { params: { ticker: string } 
             value={z.score}
             max={Math.max(15, (z.score ?? 0) * 1.1)}
             display={z.score == null ? '—' : z.score.toFixed(2)}
-            color={z.zone === 'Safe' ? '#2E7D32' : z.zone === 'Grey Zone' ? '#E65100' : '#B71C1C'}
+            color={z.zone === 'Safe' ? '#5BC97E' : z.zone === 'Grey Zone' ? '#FFA94D' : '#EF5350'}
             sublabel={`${z.zone ?? '—'} · Distress < 1.81 · Grey 1.81–2.99 · Safe > 2.99`}
           />
         ) : (
@@ -108,12 +108,21 @@ export default function FinancialsPage({ params }: { params: { ticker: string } 
       </div>
 
       {ratios && (
-        <TimeSeriesChart
-          title="Revenue & Net Income (5 Year)"
-          xLabels={ratios.history.years}
+        <TrendChart
+          title="Revenue & Net Income"
+          annualLabels={ratios.history.years}
+          quarterlyLabels={ratios.quarterlyHistory.years}
           series={[
-            { name: 'Revenue', data: ratios.history.revenue, type: 'bar' },
-            { name: 'Net Income', data: ratios.history.netIncome, type: 'line' },
+            {
+              name: 'Revenue',
+              annual: ratios.history.revenue,
+              quarterly: ratios.quarterlyHistory.revenue,
+            },
+            {
+              name: 'Net Income',
+              annual: ratios.history.netIncome,
+              quarterly: ratios.quarterlyHistory.netIncome,
+            },
           ]}
           yFormat="currency-large"
         />

@@ -5,9 +5,9 @@ interface BadgeProps {
 }
 
 const COLORS = {
-  green: 'bg-green-100 text-green-800',
-  red: 'bg-red-100 text-red-800',
-  gray: 'bg-gray-100 text-gray-600',
+  green: 'bg-green-500/15 text-green-300',
+  red: 'bg-red-500/15 text-red-300',
+  gray: 'bg-slate-500/15 text-slate-300',
   brand: 'bg-brand-light text-brand',
   amber: 'bg-warning-light text-warning',
 }

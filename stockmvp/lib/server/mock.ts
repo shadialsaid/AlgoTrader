@@ -120,6 +120,19 @@ export function mockRatios(ticker: string): RatiosResponse {
       netMarginHistory: [0.2091, 0.2588, 0.2531, 0.2531, 0.2397],
       debtToEquityHistory: [1.69, 1.97, 2.61, 1.99, round2(1.87 * (0.4 + s * 0.6))],
     },
+    quarterlyHistory: {
+      years: ['Q3 24', 'Q4 24', 'Q1 25', 'Q2 25', 'Q3 25', 'Q4 25', 'Q1 26', 'Q2 26'],
+      revenue: [85.8, 94.9, 124.3, 95.4, 94.0, 102.5, 137.0, 99.1].map((v) =>
+        Math.round(v * s * B)
+      ),
+      netIncome: [21.4, 14.7, 36.3, 24.8, 23.4, 27.5, 40.2, 26.0].map((v) =>
+        Math.round(v * s * B)
+      ),
+      grossMarginHistory: [0.4626, 0.4622, 0.4691, 0.4706, 0.4668, 0.4714, 0.4791, 0.4733],
+      operatingMarginHistory: [0.2952, 0.3117, 0.3434, 0.3103, 0.2997, 0.3201, 0.3506, 0.3148],
+      netMarginHistory: [0.2494, 0.1549, 0.2921, 0.26, 0.2489, 0.2683, 0.2934, 0.2623],
+      debtToEquityHistory: [1.94, 1.87, 1.78, 1.82, 1.84, 1.79, 1.7, round2(1.87 * (0.4 + s * 0.6))],
+    },
   }
 }
 

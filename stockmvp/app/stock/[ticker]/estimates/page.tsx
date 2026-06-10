@@ -93,7 +93,7 @@ export default function EstimatesPage({ params }: { params: { ticker: string } }
 
       {/* ConsensusBlock */}
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm">
+        <div className="rounded-lg border border-neutral-200 bg-surface p-4 shadow-sm">
           <div className="text-xs uppercase tracking-wide text-neutral-600">
             Analyst Ratings ({totalAnalysts})
           </div>
@@ -105,7 +105,7 @@ export default function EstimatesPage({ params }: { params: { ticker: string } }
               { name: 'Sell', value: consensus.sell },
               { name: 'Strong Sell', value: consensus.strongSell },
             ]}
-            colors={['#2E7D32', '#A5D6A7', '#E0E0E0', '#E65100', '#B71C1C']}
+            colors={['#5BC97E', '#A5D6A7', '#64748B', '#FFA94D', '#EF5350']}
             centerLabel={verdict}
             valueSuffix=" analysts"
           />
@@ -120,7 +120,7 @@ export default function EstimatesPage({ params }: { params: { ticker: string } }
             highLabel="Highest target"
             markers={
               priceTarget.mean != null
-                ? [{ label: 'Mean', value: priceTarget.mean, color: '#1A3C5E' }]
+                ? [{ label: 'Mean', value: priceTarget.mean, color: '#5B9BD5' }]
                 : []
             }
           />
@@ -131,7 +131,7 @@ export default function EstimatesPage({ params }: { params: { ticker: string } }
       <EstimatesTable title="Revenue Estimates" rows={data.revenueEstimates} isCurrency={false} />
 
       {/* RevisionTrend */}
-      <div className="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm">
+      <div className="rounded-lg border border-neutral-200 bg-surface p-4 shadow-sm">
         <div className="text-xs uppercase tracking-wide text-neutral-600">
           Estimate Revisions — {revisions.period}
         </div>

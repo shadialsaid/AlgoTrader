@@ -4,7 +4,7 @@ import useSWR from 'swr'
 import { fetcher, stockApi } from '@/lib/api'
 import GaugeChart from '@/components/charts/GaugeChart'
 import MetricCard from '@/components/cards/MetricCard'
-import TimeSeriesChart from '@/components/charts/TimeSeriesChart'
+import TrendChart from '@/components/charts/TrendChart'
 import Skeleton from '@/components/ui/Skeleton'
 import ErrorState from '@/components/ui/ErrorState'
 import type { RatiosResponse } from '@/types/stock'
@@ -14,19 +14,19 @@ import type { RatiosResponse } from '@/types/stock'
 function riskColor(value: number | null, thresholds: [number, number], reverse = false): string {
   if (value == null) return '#9E9E9E'
   if (!reverse) {
-    if (value < thresholds[0]) return '#2E7D32'
-    if (value < thresholds[1]) return '#E65100'
-    return '#B71C1C'
+    if (value < thresholds[0]) return '#5BC97E'
+    if (value < thresholds[1]) return '#FFA94D'
+    return '#EF5350'
   }
-  if (value > thresholds[0]) return '#2E7D32'
-  if (value > thresholds[1]) return '#E65100'
-  return '#B71C1C'
+  if (value > thresholds[0]) return '#5BC97E'
+  if (value > thresholds[1]) return '#FFA94D'
+  return '#EF5350'
 }
 
 function riskLabel(value: number | null, thresholds: [number, number], reverse = false): string {
   if (value == null) return '—'
   const color = riskColor(value, thresholds, reverse)
-  return color === '#2E7D32' ? 'Safe' : color === '#E65100' ? 'Caution' : 'Risky'
+  return color === '#5BC97E' ? 'Safe' : color === '#FFA94D' ? 'Caution' : 'Risky'
 }
 
 export default function SolvencyPage({ params }: { params: { ticker: string } }) {
@@ -87,10 +87,17 @@ export default function SolvencyPage({ params }: { params: { ticker: string } })
         <MetricCard label="Quick Ratio" value={data.quickRatio} />
       </div>
 
-      <TimeSeriesChart
-        title="Leverage History (5 Year)"
-        xLabels={data.history.years}
-        series={[{ name: 'Debt/Equity', data: data.history.debtToEquityHistory }]}
+      <TrendChart
+        title="Leverage History"
+        annualLabels={data.history.years}
+        quarterlyLabels={data.quarterlyHistory.years}
+        series={[
+          {
+            name: 'Debt/Equity',
+            annual: data.history.debtToEquityHistory,
+            quarterly: data.quarterlyHistory.debtToEquityHistory,
+          },
+        ]}
       />
     </div>
   )
