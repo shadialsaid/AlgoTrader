@@ -1,0 +1,7 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+yfinance>=0.2.40
+pandas>=2.0
+finnhub-python>=2.4
+requests>=2.31
+python-dotenv>=1.0
