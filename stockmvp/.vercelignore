@@ -1,0 +1,4 @@
+# The FastAPI data service is deployed separately (e.g. Render) — keep it
+# out of the Vercel upload so the Python auto-detector never fires.
+python
+e2e-audit.js
